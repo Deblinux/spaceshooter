@@ -1,0 +1,22 @@
+[package]
+name = "spaceshooter"
+version = "0.1.0"
+edition = "2021"
+description = "Sparatutto spaziale verticale in Rust con macroquad"
+
+[dependencies]
+# Senza feature di default: niente backend audio di macroquad, quindi nessuna
+# dipendenza di sistema da installare e compilazione molto piu' rapida.
+macroquad = { version = "0.4", default-features = false }
+
+# Audio su Linux: il gioco carica libasound.so.2 a runtime (dlopen) tramite libc.
+# Nessun pacchetto -dev necessario per compilare; se ALSA manca il gioco resta muto.
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
